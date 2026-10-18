@@ -104,6 +104,8 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .feedback-box{border-radius:14px;padding:1.6vh 2vw;font-size:2vh;text-align:left;line-height:1.6}
 .feedback-box.ok{background:#dcfce7;border:2px solid var(--ok);color:#14532d}
 .feedback-box.ng{background:#fee2e2;border:2px solid var(--ng);color:#7f1d1d}
+.feedback-box.tri{background:#fef3c7;border:2px solid #b45309;color:#78350f}
+.feedback-box .fb-msg{font-weight:700}
 .feedback-box .fb-row{margin:.4vh 0}
 .feedback-box .fb-label{font-weight:700;font-size:1.7vh;opacity:.8}
 .hidden{display:none!important}
@@ -142,6 +144,7 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .review-item{background:var(--bg);border-radius:12px;padding:1.2vh 1.6vw;border-left:5px solid var(--line);font-size:1.8vh}
 .review-item.ok{border-left-color:var(--ok)}
 .review-item.ng{border-left-color:var(--ng)}
+.review-item.tri{border-left-color:#b45309}
 .review-item .ri-q{font-weight:700;margin-bottom:.4vh}
 .review-item .ri-ans{font-size:1.7vh;color:var(--muted)}
 .result-actions{display:flex;gap:1.6vw}
@@ -194,3 +197,4 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 .memo-clear:hover{border-color:var(--fire);color:var(--fire)}
 .memo-canvas{width:100%;flex:1 1 0;min-height:0;display:block;touch-action:none;border-radius:10px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px),var(--bg);cursor:crosshair;}
 .emoji-icon{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-weight:400!important;font-style:normal}
+.review-item .ri-cond{font-size:1.6vh;color:var(--muted);margin-bottom:.3vh}

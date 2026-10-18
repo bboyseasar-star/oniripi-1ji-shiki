@@ -7,9 +7,11 @@ function ratLatex(p,q){ [p,q]=reduce(p,q); if(q===1) return String(p); return p<
 const RNG=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
+// x の項の LaTeX（1x → x、-1x → -x。画面に 1x を出さない）
+function coefX(a){ return a===1?'x':a===-1?'-x':`${a}x`; }
 // y=ax+b の LaTeX（a,b は数値）
 function eqLatex(a,b){
-  let s = a===1?'x':a===-1?'-x':`${a}x`;
+  let s = coefX(a);
   if(b>0) s+=`+${b}`; else if(b<0) s+=`-${-b}`;
   return `y=${s}`;
 }
@@ -28,11 +30,11 @@ function genLevel1(){
     display:`傾きが \\(${a}\\) で、点 \\((${x1},\\ ${y1})\\) を通る`,
     extra:'', inputs:INPUTS, answers:[a,b], answerLatex:answerLatex(a,b),
     hints:[
-      `傾きが ${a} だから、式は \\(y=${a}x+b\\) と書けるよ。`,
+      `傾きが \\(${a}\\) だから、式は \\(y=${coefX(a)}+b\\) と書けるよ。`,
       `点 \\((${x1},${y1})\\) を代入：\\(${y1}=${a}\\times(${x1})+b\\) から \\(b\\) を求めよう。`,
       `\\(b=${b}\\)。答えは \\(${answerLatex(a,b)}\\)`
     ],
-    solution:`\\(y=${a}x+b\\) に \\((${x1},${y1})\\) を代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
+    solution:`\\(y=${coefX(a)}+b\\) に \\((${x1},${y1})\\) を代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
   };
 }
 
@@ -48,8 +50,8 @@ function genLevel2(){
     display:`2点 \\((${x1},\\ ${y1})\\)、\\((${x2},\\ ${y2})\\) を通る`,
     extra:'', inputs:INPUTS, answers:[a,b], answerLatex:answerLatex(a,b),
     hints:[
-      `まず傾き＝(yの増加量)/(xの増加量)＝\\(\\dfrac{${y2}-(${y1})}{${x2}-(${x1})}\\)。`,
-      `傾きは \\(${a}\\)。\\(y=${a}x+b\\) に1点を代入して \\(b\\) を求めよう。`,
+      `まず \\(\\text{傾き}=\\dfrac{\\text{yの増加量}}{\\text{xの増加量}}\\)＝\\(\\dfrac{${y2}-(${y1})}{${x2}-(${x1})}\\)。`,
+      `傾きは \\(${a}\\)。\\(y=${coefX(a)}+b\\) に1点を代入して \\(b\\) を求めよう。`,
       `\\(b=${b}\\)。答えは \\(${answerLatex(a,b)}\\)`
     ],
     solution:`傾き＝\\(\\dfrac{${y2}-(${y1})}{${x2}-(${x1})}=${a}\\)。代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
@@ -72,10 +74,10 @@ function genLevel3(){
       extra:'', inputs:INPUTS, answers:[a,b], answerLatex:answerLatex(a,b),
       hints:[
         `平行な直線どうしは傾きが等しい。だから傾きは \\(${a}\\)。`,
-        `\\(y=${a}x+b\\) に \\((${x1},${y1})\\) を代入。`,
+        `\\(y=${coefX(a)}+b\\) に \\((${x1},${y1})\\) を代入。`,
         `\\(b=${b}\\)。答えは \\(${answerLatex(a,b)}\\)`
       ],
-      solution:`平行 → 傾き ${a}。代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
+      solution:`平行 → 傾き \\(${a}\\)。代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
     };
   }else if(t==='rate'){
     const x1=RNG(-3,3), y1=a*x1+b;
@@ -86,10 +88,10 @@ function genLevel3(){
       extra:'', inputs:INPUTS, answers:[a,b], answerLatex:answerLatex(a,b),
       hints:[
         `変化の割合は傾きと同じ。だから傾きは \\(${a}\\)。`,
-        `\\(y=${a}x+b\\) に \\(x=${x1},y=${y1}\\) を代入。`,
+        `\\(y=${coefX(a)}+b\\) に \\(x=${x1},y=${y1}\\) を代入。`,
         `\\(b=${b}\\)。答えは \\(${answerLatex(a,b)}\\)`
       ],
-      solution:`変化の割合＝傾き ${a}。代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
+      solution:`変化の割合＝傾き \\(${a}\\)。代入して \\(b=${b}\\)。よって \\(${answerLatex(a,b)}\\)`
     };
   }else{
     // 切片が b で点を通る → a を求める
@@ -100,7 +102,7 @@ function genLevel3(){
       display:`切片が \\(${b}\\) で、点 \\((${x1},\\ ${y1})\\) を通る`,
       extra:'', inputs:INPUTS, answers:[a,b], answerLatex:answerLatex(a,b),
       hints:[
-        `切片が ${b} だから \\(${eqLatex('a',b)}\\) と書ける。`,
+        `切片が \\(${b}\\) だから \\(${eqLatex('a',b)}\\) と書ける。`,
         `点 \\((${x1},${y1})\\) を代入：\\(${y1}=a\\times(${x1})${b<0?`-${-b}`:`+${b}`}\\) から \\(a\\) を求めよう。`,
         `\\(a=${a}\\)。答えは \\(${answerLatex(a,b)}\\)`
       ],
